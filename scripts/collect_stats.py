@@ -136,16 +136,26 @@ def make_graph(rows, work_name, graph_path):
         zorder=3,
     )
     plt.title(f"{work_name} の形式別累計ダウンロード数")
-    plt.xlabel("日付（日本時間）")
     plt.ylabel("累計ダウンロード数")
     plt.grid(True, alpha=0.3)
     axis = plt.gca()
     axis.set_ylim(0, max(1, max(all_values) * 1.1))
     axis.yaxis.set_major_locator(MaxNLocator(integer=True))
-    axis.xaxis.set_major_locator(mdates.DayLocator(interval=1))
-    axis.xaxis.set_major_formatter(mdates.DateFormatter("%Y/%m/%d"))
+    if (last - first).days < 4:
+        axis.set_xlim(mdates.date2num(first) - 0.5, mdates.date2num(last) + 0.5)
+        date_locator = mdates.DayLocator()
+    else:
+        date_locator = mdates.AutoDateLocator(minticks=4, maxticks=8, interval_multiples=False)
+
+    left, right = mdates.num2date(axis.get_xlim())
+    same_year = left.year == right.year
+    date_formatter = mdates.AutoDateFormatter(date_locator)
+    date_formatter.scaled[mdates.DAYS_PER_MONTH] = "%m月" if same_year else "%Y/%m"
+    date_formatter.scaled[1] = "%m/%d" if same_year else "%Y/%m/%d"
+    axis.xaxis.set_major_locator(date_locator)
+    axis.xaxis.set_major_formatter(date_formatter)
+    axis.set_xlabel(f"日付（{left.year}年、日本時間）" if same_year else "日付（日本時間）")
     axis.legend(title="形式")
-    plt.gcf().autofmt_xdate()
     plt.tight_layout()
     plt.savefig(graph_path, format="svg", bbox_inches="tight")
     plt.close()
