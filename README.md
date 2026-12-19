@@ -19,6 +19,9 @@ YuuuuKiです。Minecraft統合版でワールドを制作しています。
 ### 全ワールド累計ダウンロード数
 ![全ワールドの累計ダウンロード数](graphs/downloads-all.svg)
 
+### 消えたクリスマスプレゼント
+![消えたクリスマスプレゼントの累計ダウンロード数](graphs/downloads-19.svg)
+
 ### 脱獄のアイデア
 ![脱獄のアイデアの累計ダウンロード数](graphs/downloads-18.svg)
 
